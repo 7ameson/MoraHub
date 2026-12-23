@@ -1,5 +1,5 @@
 -- =====================================================================
--- MORA UI v3.0.0 — 2026 CYBER-BOX MODULAR DASHBOARD LIBRARY
+-- MORA UI v3.0.4 — 2026 CYBER-BOX MODULAR DASHBOARD LIBRARY
 -- Ported 1:1 from Mora UI Studio (Next.js Prototype)
 -- Sharp 2px Pro Boxes · Corner Brackets · Shimmer Progress · Lucide Icons
 -- 4-Tab Architecture + Gliding Sub-Tabs · Hero Engine · 2-Col Module Tiles
@@ -15,7 +15,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local MoraUI = {}
 MoraUI.__index = MoraUI
-MoraUI.Version = "3.0.3"
+MoraUI.Version = "3.0.4"
 
 -- =====================================================================
 -- DESIGN TOKENS (MORA COBALT · SHARP 2PX PRO BOX)
@@ -37,9 +37,9 @@ local DEFAULT_THEME = {
 	AccentMid = Color3.fromHex("#2EA3E6"),
 	AccentDeep = Color3.fromHex("#0D7AC4"),
 	AccentTint = Color3.fromHex("#12263B"),
-	Text = Color3.fromHex("#F8FAFC"),
-	TextSecondary = Color3.fromHex("#C8D5E6"),
-	TextMuted = Color3.fromHex("#8FA1BA"),
+	Text = Color3.fromHex("#FFFFFF"),
+	TextSecondary = Color3.fromHex("#D8E3F2"),
+	TextMuted = Color3.fromHex("#A3B5CE"),
 	Success = Color3.fromHex("#10B981"),
 	Emerald = Color3.fromHex("#34D399"),
 	Warning = Color3.fromHex("#F59E0B"),
@@ -260,7 +260,7 @@ local function ensureNotifyStack()
 	stack.Name = "ToastStack"
 	stack.AnchorPoint = Vector2.new(1, 1)
 	stack.Position = UDim2.new(1, -20, 1, -20)
-	stack.Size = UDim2.fromOffset(330, 0)
+	stack.Size = UDim2.fromOffset(380, 0)
 	stack.AutomaticSize = Enum.AutomaticSize.Y
 	stack.BackgroundTransparency = 1
 	stack.Parent = sg
@@ -328,7 +328,7 @@ function MoraUI:Notify(opts)
 	addPadding(body, 11, 14, 14, 14)
 
 	local badge = Instance.new("Frame")
-	badge.Size = UDim2.fromOffset(28, 28)
+	badge.Size = UDim2.fromOffset(32, 32)
 	badge.BackgroundColor3 = accent
 	badge.BackgroundTransparency = 0.85
 	badge.BorderSizePixel = 0
@@ -336,20 +336,20 @@ function MoraUI:Notify(opts)
 	addCorner(badge, 1)
 	addStroke(badge, accent, 1, 0.65)
 
-	local bi = makeIcon(badge, iconName, 14, accent, "info")
+	local bi = makeIcon(badge, iconName, 16, accent, "info")
 	bi.AnchorPoint = Vector2.new(0.5, 0.5)
 	bi.Position = UDim2.fromScale(0.5, 0.5)
 
 	local textCol = Instance.new("Frame")
-	textCol.Position = UDim2.fromOffset(38, 0)
-	textCol.Size = UDim2.new(1, -38, 0, 0)
+	textCol.Position = UDim2.fromOffset(42, 0)
+	textCol.Size = UDim2.new(1, -42, 0, 0)
 	textCol.AutomaticSize = Enum.AutomaticSize.Y
 	textCol.BackgroundTransparency = 1
 	textCol.Parent = body
 
 	local tl = Instance.new("UIListLayout")
 	tl.SortOrder = Enum.SortOrder.LayoutOrder
-	tl.Padding = UDim.new(0, 2)
+	tl.Padding = UDim.new(0, 3)
 	tl.Parent = textCol
 
 	local titleLbl = Instance.new("TextLabel")
@@ -359,7 +359,7 @@ function MoraUI:Notify(opts)
 	titleLbl.BackgroundTransparency = 1
 	titleLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 	titleLbl.Text = title
-	titleLbl.TextSize = 15
+	titleLbl.TextSize = 18
 	titleLbl.TextColor3 = CurrentTheme.Text
 	titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 	titleLbl.TextWrapped = true
@@ -374,7 +374,7 @@ function MoraUI:Notify(opts)
 		descLbl.BackgroundTransparency = 1
 		descLbl.FontFace = makeFont(Enum.FontWeight.Regular)
 		descLbl.Text = content
-		descLbl.TextSize = 13
+		descLbl.TextSize = 16
 		descLbl.TextColor3 = CurrentTheme.TextSecondary
 		descLbl.TextXAlignment = Enum.TextXAlignment.Left
 		descLbl.TextWrapped = true
@@ -447,20 +447,21 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local row = Instance.new("Frame")
 		row.Name = "SectionTitle"
 		row.LayoutOrder = getOrder()
-		row.Size = UDim2.new(1, 0, 0, 26)
+		row.Size = UDim2.new(1, 0, 0, 30)
 		row.BackgroundTransparency = 1
+		row.ClipsDescendants = true
 		row.Parent = parentFrame
 
 		local hl = Instance.new("UIListLayout")
 		hl.SortOrder = Enum.SortOrder.LayoutOrder
 		hl.FillDirection = Enum.FillDirection.Horizontal
 		hl.VerticalAlignment = Enum.VerticalAlignment.Center
-		hl.Padding = UDim.new(0, 8)
+		hl.Padding = UDim.new(0, 10)
 		hl.Parent = row
 
 		local bar = Instance.new("Frame")
 		bar.LayoutOrder = 1
-		bar.Size = UDim2.fromOffset(3, 15)
+		bar.Size = UDim2.fromOffset(3, 18)
 		bar.BackgroundColor3 = CurrentTheme.Accent
 		bar.BorderSizePixel = 0
 		bar.Parent = row
@@ -473,7 +474,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 			cLbl.BackgroundTransparency = 1
 			cLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 			cLbl.Text = string.upper(tostring(code))
-			cLbl.TextSize = 12
+			cLbl.TextSize = 14
 			cLbl.TextColor3 = CurrentTheme.Accent
 			cLbl.Parent = row
 		end
@@ -485,17 +486,22 @@ local function attachContainer(obj, parentFrame, windowRef)
 		tLbl.BackgroundTransparency = 1
 		tLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 		tLbl.Text = tostring(title or "")
-		tLbl.TextSize = 15
+		tLbl.TextSize = 19
 		tLbl.TextColor3 = CurrentTheme.Text
 		tLbl.Parent = row
 
 		local line = Instance.new("Frame")
 		line.LayoutOrder = 4
-		line.Size = UDim2.new(1, -240, 0, 1)
+		line.Size = UDim2.new(1, -280, 0, 1)
 		line.BackgroundColor3 = CurrentTheme.Border
 		line.BackgroundTransparency = 0.25
 		line.BorderSizePixel = 0
 		line.Parent = row
+		pcall(function()
+			local flex = Instance.new("UIFlexItem")
+			flex.FlexMode = Enum.UIFlexMode.Fill
+			flex.Parent = line
+		end)
 		local lg = Instance.new("UIGradient")
 		lg.Transparency = NumberSequence.new({
 			NumberSequenceKeypoint.new(0, 0),
@@ -588,50 +594,50 @@ local function attachContainer(obj, parentFrame, windowRef)
 		inner.AutomaticSize = Enum.AutomaticSize.Y
 		inner.BackgroundTransparency = 1
 		inner.Parent = card
-		addPadding(inner, 14, 16, 14, 16)
+		addPadding(inner, 15, 18, 15, 18)
 
 		local vLayout = Instance.new("UIListLayout")
 		vLayout.SortOrder = Enum.SortOrder.LayoutOrder
-		vLayout.Padding = UDim.new(0, 12)
+		vLayout.Padding = UDim.new(0, 13)
 		vLayout.Parent = inner
 
 		-- Top Row: Status + Title + Big Tactile Power Button
 		local topRow = Instance.new("Frame")
 		topRow.LayoutOrder = 1
-		topRow.Size = UDim2.new(1, 0, 0, 66)
+		topRow.Size = UDim2.new(1, 0, 0, 82)
 		topRow.BackgroundTransparency = 1
 		topRow.Parent = inner
 
 		local tagLbl = Instance.new("TextLabel")
 		tagLbl.Position = UDim2.fromOffset(0, 0)
-		tagLbl.Size = UDim2.new(1, -162, 0, 16)
+		tagLbl.Size = UDim2.new(1, -192, 0, 20)
 		tagLbl.BackgroundTransparency = 1
 		tagLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 		tagLbl.Text = if state then "● AUTO ENGINE ACTIVE" else "○ ENGINE STANDBY"
-		tagLbl.TextSize = 12
+		tagLbl.TextSize = 14
 		tagLbl.TextColor3 = if state then CurrentTheme.Accent else CurrentTheme.TextMuted
 		tagLbl.TextXAlignment = Enum.TextXAlignment.Left
 		tagLbl.Parent = topRow
 
 		local titleLbl = Instance.new("TextLabel")
-		titleLbl.Position = UDim2.fromOffset(0, 18)
-		titleLbl.Size = UDim2.new(1, -162, 0, 26)
+		titleLbl.Position = UDim2.fromOffset(0, 21)
+		titleLbl.Size = UDim2.new(1, -192, 0, 34)
 		titleLbl.BackgroundTransparency = 1
 		titleLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 		titleLbl.Text = tostring(opts.Title or "บอทตกปลาออโต้")
-		titleLbl.TextSize = 20
+		titleLbl.TextSize = 26
 		titleLbl.TextColor3 = CurrentTheme.Text
 		titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 		titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		titleLbl.Parent = topRow
 
 		local subLbl = Instance.new("TextLabel")
-		subLbl.Position = UDim2.fromOffset(0, 45)
-		subLbl.Size = UDim2.new(1, -162, 0, 20)
+		subLbl.Position = UDim2.fromOffset(0, 57)
+		subLbl.Size = UDim2.new(1, -192, 0, 24)
 		subLbl.BackgroundTransparency = 1
-		subLbl.FontFace = makeFont(Enum.FontWeight.Regular)
+		subLbl.FontFace = makeFont(Enum.FontWeight.Medium)
 		subLbl.Text = tostring(opts.Subtitle or "")
-		subLbl.TextSize = 15
+		subLbl.TextSize = 18
 		subLbl.TextColor3 = CurrentTheme.TextSecondary
 		subLbl.TextXAlignment = Enum.TextXAlignment.Left
 		subLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -641,7 +647,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local pwrBtn = Instance.new("TextButton")
 		pwrBtn.AnchorPoint = Vector2.new(1, 0.5)
 		pwrBtn.Position = UDim2.new(1, 0, 0.5, 0)
-		pwrBtn.Size = UDim2.fromOffset(148, 42)
+		pwrBtn.Size = UDim2.fromOffset(178, 50)
 		pwrBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 		pwrBtn.BorderSizePixel = 0
 		pwrBtn.Text = ""
@@ -670,17 +676,19 @@ local function attachContainer(obj, parentFrame, windowRef)
 		pwrList.FillDirection = Enum.FillDirection.Horizontal
 		pwrList.HorizontalAlignment = Enum.HorizontalAlignment.Center
 		pwrList.VerticalAlignment = Enum.VerticalAlignment.Center
-		pwrList.Padding = UDim.new(0, 8)
+		pwrList.Padding = UDim.new(0, 9)
 		pwrList.Parent = pwrInner
 
-		local pwrIcon = makeIcon(pwrInner, "power", 16, Color3.fromRGB(255, 255, 255), "power")
+		local pwrIcon = makeIcon(pwrInner, "power", 19, Color3.fromRGB(255, 255, 255), "power")
+		pwrIcon.LayoutOrder = 1
 		local pwrLbl = Instance.new("TextLabel")
+		pwrLbl.LayoutOrder = 2
 		pwrLbl.Size = UDim2.new(0, 0, 1, 0)
 		pwrLbl.AutomaticSize = Enum.AutomaticSize.X
 		pwrLbl.BackgroundTransparency = 1
 		pwrLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 		pwrLbl.Text = if state then (opts.ActiveLabel or "ทำงานอยู่") else (opts.InactiveLabel or "เริ่มฟาร์ม")
-		pwrLbl.TextSize = 15
+		pwrLbl.TextSize = 19
 		pwrLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
 		pwrLbl.Parent = pwrInner
 
@@ -837,7 +845,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		for r = 1, totalRows do
 			local rowF = Instance.new("Frame")
 			rowF.LayoutOrder = r
-			rowF.Size = UDim2.new(1, 0, 0, 96)
+			rowF.Size = UDim2.new(1, 0, 0, 114)
 			rowF.BackgroundTransparency = 1
 			rowF.Parent = gridHolder
 
@@ -883,15 +891,15 @@ local function attachContainer(obj, parentFrame, windowRef)
 				inner.Size = UDim2.fromScale(1, 1)
 				inner.BackgroundTransparency = 1
 				inner.Parent = card
-				addPadding(inner, 11, 13, 11, 13)
+				addPadding(inner, 12, 16, 12, 16)
 
 				-- Header: Label + Icon Box
 				local labelLbl = Instance.new("TextLabel")
-				labelLbl.Size = UDim2.new(1, -32, 0, 20)
+				labelLbl.Size = UDim2.new(1, -40, 0, 24)
 				labelLbl.BackgroundTransparency = 1
 				labelLbl.FontFace = makeFont(Enum.FontWeight.SemiBold)
 				labelLbl.Text = tostring(cfg.Title or "Metric")
-				labelLbl.TextSize = 14
+				labelLbl.TextSize = 18
 				labelLbl.TextColor3 = CurrentTheme.TextSecondary
 				labelLbl.TextXAlignment = Enum.TextXAlignment.Left
 				labelLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -900,7 +908,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 				local iconBox = Instance.new("Frame")
 				iconBox.AnchorPoint = Vector2.new(1, 0)
 				iconBox.Position = UDim2.new(1, 0, 0, 0)
-				iconBox.Size = UDim2.fromOffset(26, 26)
+				iconBox.Size = UDim2.fromOffset(32, 32)
 				iconBox.BackgroundColor3 = accent
 				iconBox.BackgroundTransparency = 0.86
 				iconBox.BorderSizePixel = 0
@@ -908,30 +916,30 @@ local function attachContainer(obj, parentFrame, windowRef)
 				addCorner(iconBox, 1)
 				local ibStroke = addStroke(iconBox, accent, 1, 0.6)
 
-				local ic = makeIcon(iconBox, cfg.Icon, 14, accent, "activity")
+				local ic = makeIcon(iconBox, cfg.Icon, 17, accent, "activity")
 				ic.AnchorPoint = Vector2.new(0.5, 0.5)
 				ic.Position = UDim2.fromScale(0.5, 0.5)
 
 				-- Value + Right-Aligned Subtext
 				local valLbl = Instance.new("TextLabel")
-				valLbl.Position = UDim2.fromOffset(0, 28)
-				valLbl.Size = UDim2.new(0.52, 0, 0, 30)
+				valLbl.Position = UDim2.fromOffset(0, 32)
+				valLbl.Size = UDim2.new(0.46, 0, 0, 40)
 				valLbl.BackgroundTransparency = 1
 				valLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 				valLbl.Text = tostring(cfg.Value or "-")
-				valLbl.TextSize = 26
+				valLbl.TextSize = 34
 				valLbl.TextColor3 = CurrentTheme.Text
 				valLbl.TextXAlignment = Enum.TextXAlignment.Left
 				valLbl.TextTruncate = Enum.TextTruncate.AtEnd
 				valLbl.Parent = inner
 
 				local subLbl = Instance.new("TextLabel")
-				subLbl.Position = UDim2.new(0.50, 4, 0, 35)
-				subLbl.Size = UDim2.new(0.50, -4, 0, 20)
+				subLbl.Position = UDim2.new(0.44, 4, 0, 42)
+				subLbl.Size = UDim2.new(0.56, -4, 0, 24)
 				subLbl.BackgroundTransparency = 1
 				subLbl.FontFace = makeFont(Enum.FontWeight.Medium)
 				subLbl.Text = tostring(cfg.Subtext or "")
-				subLbl.TextSize = 13
+				subLbl.TextSize = 16
 				subLbl.TextColor3 = CurrentTheme.TextSecondary
 				subLbl.TextXAlignment = Enum.TextXAlignment.Right
 				subLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -941,7 +949,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 				local progTrack = Instance.new("Frame")
 				progTrack.AnchorPoint = Vector2.new(0, 1)
 				progTrack.Position = UDim2.new(0, 0, 1, 0)
-				progTrack.Size = UDim2.new(1, 0, 0, 4)
+				progTrack.Size = UDim2.new(1, 0, 0, 5)
 				progTrack.BackgroundColor3 = CurrentTheme.InputBg
 				progTrack.BorderSizePixel = 0
 				progTrack.Visible = cfg.Progress ~= nil
@@ -1042,7 +1050,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local card = Instance.new("TextButton")
 		card.Name = "ToggleTile"
 		card.LayoutOrder = getOrder()
-		card.Size = UDim2.new(1, 0, 0, 64)
+		card.Size = UDim2.new(1, 0, 0, 76)
 		card.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 		card.BorderSizePixel = 0
 		card.Text = ""
@@ -1072,13 +1080,13 @@ local function attachContainer(obj, parentFrame, windowRef)
 		inner.Size = UDim2.fromScale(1, 1)
 		inner.BackgroundTransparency = 1
 		inner.Parent = card
-		addPadding(inner, 0, 13, 0, 13)
+		addPadding(inner, 0, 14, 0, 14)
 
-		-- Left Icon Box (32x32)
+		-- Left Icon Box (36x36)
 		local iconBox = Instance.new("Frame")
 		iconBox.AnchorPoint = Vector2.new(0, 0.5)
 		iconBox.Position = UDim2.new(0, 0, 0.5, 0)
-		iconBox.Size = UDim2.fromOffset(32, 32)
+		iconBox.Size = UDim2.fromOffset(36, 36)
 		iconBox.BackgroundColor3 = if state then CurrentTheme.AccentMid else CurrentTheme.InputBg
 		iconBox.BackgroundTransparency = if state then 0.82 else 0.08
 		iconBox.BorderSizePixel = 0
@@ -1086,18 +1094,18 @@ local function attachContainer(obj, parentFrame, windowRef)
 		addCorner(iconBox, 1)
 		local ibStroke = addStroke(iconBox, if state then CurrentTheme.Accent else CurrentTheme.Border, 1, if state then 0.45 else 0.35)
 
-		local iconImg = makeIcon(iconBox, opts.Icon, 15, if state then CurrentTheme.Accent else CurrentTheme.TextMuted, "power")
+		local iconImg = makeIcon(iconBox, opts.Icon, 18, if state then CurrentTheme.Accent else CurrentTheme.TextMuted, "power")
 		iconImg.AnchorPoint = Vector2.new(0.5, 0.5)
 		iconImg.Position = UDim2.fromScale(0.5, 0.5)
 
 		-- Center Title + Live Dot Status
 		local titleLbl = Instance.new("TextLabel")
-		titleLbl.Position = UDim2.fromOffset(44, if tagText then 11 else 21)
-		titleLbl.Size = UDim2.new(1, -96, 0, 22)
+		titleLbl.Position = UDim2.fromOffset(48, if tagText then 13 else 25)
+		titleLbl.Size = UDim2.new(1, -108, 0, 26)
 		titleLbl.BackgroundTransparency = 1
 		titleLbl.FontFace = makeFont(Enum.FontWeight.SemiBold)
 		titleLbl.Text = tostring(opts.Title or "Toggle")
-		titleLbl.TextSize = 15
+		titleLbl.TextSize = 18
 		titleLbl.TextColor3 = if state then CurrentTheme.Text else CurrentTheme.TextSecondary
 		titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 		titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -1107,30 +1115,30 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local statusLbl = nil
 		if tagText then
 			statusDot = Instance.new("Frame")
-			statusDot.Position = UDim2.fromOffset(44, 39)
-			statusDot.Size = UDim2.fromOffset(6, 6)
+			statusDot.Position = UDim2.fromOffset(48, 48)
+			statusDot.Size = UDim2.fromOffset(7, 7)
 			statusDot.BackgroundColor3 = if state then CurrentTheme.Accent else Color3.fromHex("#475569")
 			statusDot.BorderSizePixel = 0
 			statusDot.Parent = inner
 
 			statusLbl = Instance.new("TextLabel")
-			statusLbl.Position = UDim2.fromOffset(55, 34)
-			statusLbl.Size = UDim2.new(1, -108, 0, 17)
+			statusLbl.Position = UDim2.fromOffset(60, 41)
+			statusLbl.Size = UDim2.new(1, -120, 0, 22)
 			statusLbl.BackgroundTransparency = 1
 			statusLbl.FontFace = makeFont(Enum.FontWeight.Medium)
 			statusLbl.Text = (if state then "เปิดอยู่ · " else "ปิด · ") .. tostring(tagText)
-			statusLbl.TextSize = 12
+			statusLbl.TextSize = 15
 			statusLbl.TextColor3 = if state then CurrentTheme.Accent else CurrentTheme.TextMuted
 			statusLbl.TextXAlignment = Enum.TextXAlignment.Left
 			statusLbl.TextTruncate = Enum.TextTruncate.AtEnd
 			statusLbl.Parent = inner
 		end
 
-		-- Right: Proportional 42x22 Sharp Box Switch
+		-- Right: Proportional 48x26 Sharp Box Switch
 		local track = Instance.new("Frame")
 		track.AnchorPoint = Vector2.new(1, 0.5)
 		track.Position = UDim2.new(1, 0, 0.5, 0)
-		track.Size = UDim2.fromOffset(42, 22)
+		track.Size = UDim2.fromOffset(48, 26)
 		track.BackgroundColor3 = if state then CurrentTheme.AccentDeep else CurrentTheme.SwitchOff
 		track.BorderSizePixel = 0
 		track.Parent = inner
@@ -1139,8 +1147,8 @@ local function attachContainer(obj, parentFrame, windowRef)
 
 		local knob = Instance.new("Frame")
 		knob.AnchorPoint = Vector2.new(0, 0.5)
-		knob.Position = if state then UDim2.new(1, -17, 0.5, 0) else UDim2.new(0, 3, 0.5, 0)
-		knob.Size = UDim2.fromOffset(14, 14)
+		knob.Position = if state then UDim2.new(1, -22, 0.5, 0) else UDim2.new(0, 4, 0.5, 0)
+		knob.Size = UDim2.fromOffset(18, 18)
 		knob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 		knob.BorderSizePixel = 0
 		knob.Parent = track
@@ -1158,7 +1166,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 			end
 			titleLbl.TextColor3 = if state then CurrentTheme.Text else CurrentTheme.TextSecondary
 
-			local kPos = if state then UDim2.new(1, -17, 0.5, 0) else UDim2.new(0, 3, 0.5, 0)
+			local kPos = if state then UDim2.new(1, -22, 0.5, 0) else UDim2.new(0, 4, 0.5, 0)
 			if anim then
 				tween(knob, 0.22, { Position = kPos }, Enum.EasingStyle.Back)
 				tween(track, 0.18, { BackgroundColor3 = if state then CurrentTheme.AccentDeep else CurrentTheme.SwitchOff })
@@ -1215,7 +1223,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local card = Instance.new("Frame")
 		card.Name = "SliderCard"
 		card.LayoutOrder = getOrder()
-		card.Size = UDim2.new(1, 0, 0, 64)
+		card.Size = UDim2.new(1, 0, 0, 78)
 		card.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 		card.BorderSizePixel = 0
 		card.Parent = parentFrame
@@ -1227,14 +1235,14 @@ local function attachContainer(obj, parentFrame, windowRef)
 		inner.Size = UDim2.fromScale(1, 1)
 		inner.BackgroundTransparency = 1
 		inner.Parent = card
-		addPadding(inner, 8, 12, 8, 12)
+		addPadding(inner, 10, 14, 10, 14)
 
 		local titleLbl = Instance.new("TextLabel")
-		titleLbl.Size = UDim2.new(1, -70, 0, 20)
+		titleLbl.Size = UDim2.new(1, -86, 0, 26)
 		titleLbl.BackgroundTransparency = 1
 		titleLbl.FontFace = makeFont(Enum.FontWeight.SemiBold)
 		titleLbl.Text = tostring(opts.Title or "Slider")
-		titleLbl.TextSize = 15
+		titleLbl.TextSize = 18
 		titleLbl.TextColor3 = CurrentTheme.Text
 		titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 		titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -1243,7 +1251,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local badge = Instance.new("Frame")
 		badge.AnchorPoint = Vector2.new(1, 0)
 		badge.Position = UDim2.new(1, 0, 0, 0)
-		badge.Size = UDim2.fromOffset(62, 22)
+		badge.Size = UDim2.fromOffset(76, 28)
 		badge.BackgroundColor3 = CurrentTheme.AccentTint
 		badge.BorderSizePixel = 0
 		badge.Parent = inner
@@ -1255,14 +1263,14 @@ local function attachContainer(obj, parentFrame, windowRef)
 		valLbl.BackgroundTransparency = 1
 		valLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 		valLbl.Text = formatStep(cur, step) .. suffix
-		valLbl.TextSize = 13
+		valLbl.TextSize = 16
 		valLbl.TextColor3 = CurrentTheme.Accent
 		valLbl.Parent = badge
 
 		local hit = Instance.new("TextButton")
 		hit.AnchorPoint = Vector2.new(0, 1)
 		hit.Position = UDim2.new(0, 0, 1, 0)
-		hit.Size = UDim2.new(1, 0, 0, 20)
+		hit.Size = UDim2.new(1, 0, 0, 22)
 		hit.BackgroundTransparency = 1
 		hit.Text = ""
 		hit.AutoButtonColor = false
@@ -1271,7 +1279,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local track = Instance.new("Frame")
 		track.AnchorPoint = Vector2.new(0, 0.5)
 		track.Position = UDim2.new(0, 0, 0.5, 0)
-		track.Size = UDim2.new(1, 0, 0, 5)
+		track.Size = UDim2.new(1, 0, 0, 6)
 		track.BackgroundColor3 = CurrentTheme.InputBg
 		track.BorderSizePixel = 0
 		track.Parent = hit
@@ -1287,7 +1295,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local thumb = Instance.new("Frame")
 		thumb.AnchorPoint = Vector2.new(0.5, 0.5)
 		thumb.Position = UDim2.new(math.clamp(initA, 0, 1), 0, 0.5, 0)
-		thumb.Size = UDim2.fromOffset(13, 13)
+		thumb.Size = UDim2.fromOffset(16, 16)
 		thumb.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 		thumb.BorderSizePixel = 0
 		thumb.Parent = track
@@ -1357,19 +1365,19 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local wrap = Instance.new("Frame")
 		wrap.Name = "Segmented"
 		wrap.LayoutOrder = getOrder()
-		wrap.Size = UDim2.new(1, 0, 0, if opts.Label then 60 else 38)
+		wrap.Size = UDim2.new(1, 0, 0, if opts.Label then 72 else 46)
 		wrap.BackgroundTransparency = 1
 		wrap.Parent = parentFrame
 
 		local yOff = 0
 		if opts.Label then
-			yOff = 22
+			yOff = 26
 			local lbl = Instance.new("TextLabel")
-			lbl.Size = UDim2.new(1, 0, 0, 18)
+			lbl.Size = UDim2.new(1, 0, 0, 22)
 			lbl.BackgroundTransparency = 1
 			lbl.FontFace = makeFont(Enum.FontWeight.Bold)
 			lbl.Text = tostring(opts.Label)
-			lbl.TextSize = 13
+			lbl.TextSize = 16
 			lbl.TextColor3 = CurrentTheme.TextSecondary
 			lbl.TextXAlignment = Enum.TextXAlignment.Left
 			lbl.Parent = wrap
@@ -1377,7 +1385,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 
 		local bar = Instance.new("Frame")
 		bar.Position = UDim2.fromOffset(0, yOff)
-		bar.Size = UDim2.new(1, 0, 0, 38)
+		bar.Size = UDim2.new(1, 0, 0, 46)
 		bar.BackgroundColor3 = CurrentTheme.InputBg
 		bar.BorderSizePixel = 0
 		bar.Parent = wrap
@@ -1427,7 +1435,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 			l.BackgroundTransparency = 1
 			l.FontFace = makeFont(Enum.FontWeight.Bold)
 			l.Text = tostring(opt.Label or opt.Value)
-			l.TextSize = 14
+			l.TextSize = 17
 			l.TextColor3 = CurrentTheme.TextMuted
 			l.TextTruncate = Enum.TextTruncate.AtEnd
 			l.ZIndex = 4
@@ -1480,11 +1488,11 @@ local function attachContainer(obj, parentFrame, windowRef)
 		if opts.Label or opts.Title then
 			local lbl = Instance.new("TextLabel")
 			lbl.LayoutOrder = 1
-			lbl.Size = UDim2.new(1, 0, 0, 18)
+			lbl.Size = UDim2.new(1, 0, 0, 22)
 			lbl.BackgroundTransparency = 1
 			lbl.FontFace = makeFont(Enum.FontWeight.Bold)
 			lbl.Text = tostring(opts.Label or opts.Title)
-			lbl.TextSize = 13
+			lbl.TextSize = 16
 			lbl.TextColor3 = CurrentTheme.TextSecondary
 			lbl.TextXAlignment = Enum.TextXAlignment.Left
 			lbl.Parent = wrap
@@ -1492,7 +1500,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 
 		local selBtn = Instance.new("TextButton")
 		selBtn.LayoutOrder = 2
-		selBtn.Size = UDim2.new(1, 0, 0, 38)
+		selBtn.Size = UDim2.new(1, 0, 0, 46)
 		selBtn.BackgroundColor3 = CurrentTheme.InputBg
 		selBtn.BorderSizePixel = 0
 		selBtn.Text = ""
@@ -1502,20 +1510,20 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local selStroke = addStroke(selBtn, CurrentTheme.Border, 1, 0.12)
 
 		local selLbl = Instance.new("TextLabel")
-		selLbl.Position = UDim2.fromOffset(12, 0)
-		selLbl.Size = UDim2.new(1, -36, 1, 0)
+		selLbl.Position = UDim2.fromOffset(14, 0)
+		selLbl.Size = UDim2.new(1, -40, 1, 0)
 		selLbl.BackgroundTransparency = 1
 		selLbl.FontFace = makeFont(Enum.FontWeight.SemiBold)
 		selLbl.Text = tostring(selected)
-		selLbl.TextSize = 15
+		selLbl.TextSize = 18
 		selLbl.TextColor3 = CurrentTheme.Text
 		selLbl.TextXAlignment = Enum.TextXAlignment.Left
 		selLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		selLbl.Parent = selBtn
 
-		local chev = makeIcon(selBtn, "chevron-down", 14, CurrentTheme.TextMuted, "chevron-down")
+		local chev = makeIcon(selBtn, "chevron-down", 16, CurrentTheme.TextMuted, "chevron-down")
 		chev.AnchorPoint = Vector2.new(1, 0.5)
-		chev.Position = UDim2.new(1, -10, 0.5, 0)
+		chev.Position = UDim2.new(1, -12, 0.5, 0)
 
 		local drawer = Instance.new("Frame")
 		drawer.LayoutOrder = 3
@@ -1549,7 +1557,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local function setOpen(st)
 			isOpen = st
 			if isOpen then
-				local h = math.min(#values * 30 + 10, 168)
+				local h = math.min(#values * 40 + 12, 220)
 				drawer.Visible = true
 				tween(drawer, 0.2, { Size = UDim2.new(1, 0, 0, h) })
 				tween(selStroke, 0.16, { Color = CurrentTheme.Accent })
@@ -1583,7 +1591,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 				local sv = tostring(v)
 				local b = Instance.new("TextButton")
 				b.LayoutOrder = i
-				b.Size = UDim2.new(1, 0, 0, 32)
+				b.Size = UDim2.new(1, 0, 0, 38)
 				b.BackgroundColor3 = Color3.fromHex("#070B12")
 				b.BackgroundTransparency = 0.6
 				b.BorderSizePixel = 0
@@ -1593,18 +1601,18 @@ local function attachContainer(obj, parentFrame, windowRef)
 				addCorner(b, 1)
 
 				local l = Instance.new("TextLabel")
-				l.Position = UDim2.fromOffset(10, 0)
-				l.Size = UDim2.new(1, -32, 1, 0)
+				l.Position = UDim2.fromOffset(12, 0)
+				l.Size = UDim2.new(1, -36, 1, 0)
 				l.BackgroundTransparency = 1
 				l.FontFace = makeFont(Enum.FontWeight.Medium)
 				l.Text = sv
-				l.TextSize = 14
+				l.TextSize = 17
 				l.TextColor3 = CurrentTheme.TextSecondary
 				l.TextXAlignment = Enum.TextXAlignment.Left
 				l.TextTruncate = Enum.TextTruncate.AtEnd
 				l.Parent = b
 
-				local ck = makeIcon(b, "check", 13, CurrentTheme.Accent, "check")
+				local ck = makeIcon(b, "check", 15, CurrentTheme.Accent, "check")
 				ck.AnchorPoint = Vector2.new(1, 0.5)
 				ck.Position = UDim2.new(1, -8, 0.5, 0)
 				ck.Visible = false
@@ -1647,7 +1655,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local card = Instance.new("Frame")
 		card.Name = "InputCard"
 		card.LayoutOrder = getOrder()
-		card.Size = UDim2.new(1, 0, 0, 68)
+		card.Size = UDim2.new(1, 0, 0, 82)
 		card.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 		card.BorderSizePixel = 0
 		card.Parent = parentFrame
@@ -1659,14 +1667,14 @@ local function attachContainer(obj, parentFrame, windowRef)
 		inner.Size = UDim2.fromScale(1, 1)
 		inner.BackgroundTransparency = 1
 		inner.Parent = card
-		addPadding(inner, 8, 12, 8, 12)
+		addPadding(inner, 10, 14, 10, 14)
 
 		local lbl = Instance.new("TextLabel")
-		lbl.Size = UDim2.new(1, 0, 0, 18)
+		lbl.Size = UDim2.new(1, 0, 0, 22)
 		lbl.BackgroundTransparency = 1
 		lbl.FontFace = makeFont(Enum.FontWeight.SemiBold)
 		lbl.Text = tostring(opts.Title or "Input")
-		lbl.TextSize = 14
+		lbl.TextSize = 16
 		lbl.TextColor3 = CurrentTheme.TextSecondary
 		lbl.TextXAlignment = Enum.TextXAlignment.Left
 		lbl.Parent = inner
@@ -1674,7 +1682,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local box = Instance.new("Frame")
 		box.AnchorPoint = Vector2.new(0, 1)
 		box.Position = UDim2.new(0, 0, 1, 0)
-		box.Size = UDim2.new(1, 0, 0, 32)
+		box.Size = UDim2.new(1, 0, 0, 38)
 		box.BackgroundColor3 = CurrentTheme.InputBg
 		box.BorderSizePixel = 0
 		box.Parent = inner
@@ -1682,15 +1690,15 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local bStroke = addStroke(box, CurrentTheme.Border, 1, 0.1)
 
 		local tb = Instance.new("TextBox")
-		tb.Position = UDim2.fromOffset(10, 0)
-		tb.Size = UDim2.new(1, -20, 1, 0)
+		tb.Position = UDim2.fromOffset(12, 0)
+		tb.Size = UDim2.new(1, -24, 1, 0)
 		tb.BackgroundTransparency = 1
 		tb.FontFace = makeFont(Enum.FontWeight.Bold)
 		tb.Text = cur
 		tb.PlaceholderText = tostring(opts.Placeholder or "")
 		tb.PlaceholderColor3 = CurrentTheme.TextMuted
 		tb.TextColor3 = CurrentTheme.Text
-		tb.TextSize = 15
+		tb.TextSize = 18
 		tb.TextXAlignment = Enum.TextXAlignment.Left
 		tb.ClearTextOnFocus = false
 		tb.Parent = box
@@ -1723,7 +1731,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local btn = Instance.new("TextButton")
 		btn.Name = "ActionTile"
 		btn.LayoutOrder = getOrder()
-		btn.Size = UDim2.new(1, 0, 0, 58)
+		btn.Size = UDim2.new(1, 0, 0, 72)
 		btn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 		btn.BorderSizePixel = 0
 		btn.Text = ""
@@ -1749,12 +1757,12 @@ local function attachContainer(obj, parentFrame, windowRef)
 		inner.Size = UDim2.fromScale(1, 1)
 		inner.BackgroundTransparency = 1
 		inner.Parent = btn
-		addPadding(inner, 0, 11, 0, 11)
+		addPadding(inner, 0, 12, 0, 12)
 
 		local icBox = Instance.new("Frame")
 		icBox.AnchorPoint = Vector2.new(0, 0.5)
 		icBox.Position = UDim2.new(0, 0, 0.5, 0)
-		icBox.Size = UDim2.fromOffset(28, 28)
+		icBox.Size = UDim2.fromOffset(34, 34)
 		icBox.BackgroundColor3 = if isPrimary then Color3.fromRGB(255, 255, 255) elseif isDanger then CurrentTheme.Danger else CurrentTheme.Accent
 		icBox.BackgroundTransparency = 0.84
 		icBox.BorderSizePixel = 0
@@ -1764,7 +1772,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local ic = makeIcon(
 			icBox,
 			opts.Icon,
-			14,
+			17,
 			if isPrimary then Color3.fromRGB(255, 255, 255) elseif isDanger then Color3.fromHex("#FCA5A5") else CurrentTheme.Accent,
 			"zap"
 		)
@@ -1773,12 +1781,12 @@ local function attachContainer(obj, parentFrame, windowRef)
 
 		local hasSub = opts.Sub and opts.Sub ~= ""
 		local tLbl = Instance.new("TextLabel")
-		tLbl.Position = UDim2.fromOffset(38, if hasSub then 9 else 18)
-		tLbl.Size = UDim2.new(1, -40, 0, 21)
+		tLbl.Position = UDim2.fromOffset(44, if hasSub then 11 else 23)
+		tLbl.Size = UDim2.new(1, -46, 0, 26)
 		tLbl.BackgroundTransparency = 1
 		tLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 		tLbl.Text = tostring(opts.Title or "Action")
-		tLbl.TextSize = 15
+		tLbl.TextSize = 18
 		tLbl.TextColor3 = if isDanger then Color3.fromHex("#FCA5A5") else CurrentTheme.Text
 		tLbl.TextXAlignment = Enum.TextXAlignment.Left
 		tLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -1786,13 +1794,13 @@ local function attachContainer(obj, parentFrame, windowRef)
 
 		if hasSub then
 			local sLbl = Instance.new("TextLabel")
-			sLbl.Position = UDim2.fromOffset(38, 31)
-			sLbl.Size = UDim2.new(1, -40, 0, 16)
+			sLbl.Position = UDim2.fromOffset(44, 38)
+			sLbl.Size = UDim2.new(1, -46, 0, 22)
 			sLbl.BackgroundTransparency = 1
-			sLbl.FontFace = makeFont(Enum.FontWeight.Regular)
+			sLbl.FontFace = makeFont(Enum.FontWeight.Medium)
 			sLbl.Text = tostring(opts.Sub)
-			sLbl.TextSize = 12
-			sLbl.TextColor3 = CurrentTheme.TextSecondary
+			sLbl.TextSize = 15
+			sLbl.TextColor3 = if isPrimary then Color3.fromHex("#E6F4FF") else CurrentTheme.TextSecondary
 			sLbl.TextXAlignment = Enum.TextXAlignment.Left
 			sLbl.TextTruncate = Enum.TextTruncate.AtEnd
 			sLbl.Parent = inner
@@ -1849,7 +1857,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		for r = 1, rows do
 			local rf = Instance.new("Frame")
 			rf.LayoutOrder = r
-			rf.Size = UDim2.new(1, 0, 0, 58)
+			rf.Size = UDim2.new(1, 0, 0, 72)
 			rf.BackgroundTransparency = 1
 			rf.Parent = holder
 
@@ -1865,14 +1873,14 @@ local function attachContainer(obj, parentFrame, windowRef)
 				cell.Parent = rf
 				addCorner(cell, DEFAULT_RADIUS)
 				local st = addStroke(cell, CurrentTheme.Border, 1, 0.25)
-				addPadding(cell, 7, 9, 7, 9)
+				addPadding(cell, 9, 11, 9, 11)
 
 				local numLbl = Instance.new("TextLabel")
-				numLbl.Size = UDim2.fromOffset(28, 16)
+				numLbl.Size = UDim2.fromOffset(34, 18)
 				numLbl.BackgroundTransparency = 1
 				numLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 				numLbl.Text = "#" .. tostring(idx)
-				numLbl.TextSize = 12
+				numLbl.TextSize = 14
 				numLbl.TextColor3 = CurrentTheme.TextMuted
 				numLbl.TextXAlignment = Enum.TextXAlignment.Left
 				numLbl.Parent = cell
@@ -1880,11 +1888,11 @@ local function attachContainer(obj, parentFrame, windowRef)
 				local stateLbl = Instance.new("TextLabel")
 				stateLbl.AnchorPoint = Vector2.new(1, 0)
 				stateLbl.Position = UDim2.new(1, 0, 0, 0)
-				stateLbl.Size = UDim2.new(1, -30, 0, 16)
+				stateLbl.Size = UDim2.new(1, -36, 0, 18)
 				stateLbl.BackgroundTransparency = 1
 				stateLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 				stateLbl.Text = "ว่าง"
-				stateLbl.TextSize = 12
+				stateLbl.TextSize = 14
 				stateLbl.TextColor3 = CurrentTheme.TextMuted
 				stateLbl.TextXAlignment = Enum.TextXAlignment.Right
 				stateLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -1893,11 +1901,11 @@ local function attachContainer(obj, parentFrame, windowRef)
 				local nameLbl = Instance.new("TextLabel")
 				nameLbl.AnchorPoint = Vector2.new(0, 1)
 				nameLbl.Position = UDim2.new(0, 0, 1, 0)
-				nameLbl.Size = UDim2.new(1, 0, 0, 20)
+				nameLbl.Size = UDim2.new(1, 0, 0, 24)
 				nameLbl.BackgroundTransparency = 1
 				nameLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 				nameLbl.Text = "-"
-				nameLbl.TextSize = 14
+				nameLbl.TextSize = 17
 				nameLbl.TextColor3 = CurrentTheme.Text
 				nameLbl.TextXAlignment = Enum.TextXAlignment.Left
 				nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -1959,7 +1967,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		local bar = Instance.new("Frame")
 		bar.Name = "SubTabBar"
 		bar.LayoutOrder = getOrder()
-		bar.Size = UDim2.new(1, 0, 0, 42)
+		bar.Size = UDim2.new(1, 0, 0, 48)
 		bar.BackgroundColor3 = Color3.fromHex("#0A0E16")
 		bar.BorderSizePixel = 0
 		bar.Parent = parentFrame
@@ -2021,7 +2029,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 			l.BackgroundTransparency = 1
 			l.FontFace = makeFont(Enum.FontWeight.Bold)
 			l.Text = tostring(def.Label or def.Id)
-			l.TextSize = 14
+			l.TextSize = 17
 			l.TextColor3 = CurrentTheme.TextMuted
 			l.ZIndex = 4
 			l.Parent = b
@@ -2163,9 +2171,9 @@ function MoraUI:CreateWindow(opts)
 	tween(shell, 0.28, { Position = UDim2.fromScale(0.5, 0.5) })
 
 	-- =================================================================
-	-- TOP HEADER BAR (52px · SLEEK & UNCLUTTERED)
+	-- TOP HEADER BAR (60px · SLEEK & UNCLUTTERED · AUTO-LAYOUT BRAND)
 	-- =================================================================
-	local topH, footH = 54, 36
+	local topH, footH = 60, 42
 
 	local topbar = Instance.new("Frame")
 	topbar.Name = "Topbar"
@@ -2184,14 +2192,28 @@ function MoraUI:CreateWindow(opts)
 	topDiv.BorderSizePixel = 0
 	topDiv.Parent = topbar
 
+	local leftBrand = Instance.new("Frame")
+	leftBrand.AnchorPoint = Vector2.new(0, 0.5)
+	leftBrand.Position = UDim2.new(0, 18, 0.5, 0)
+	leftBrand.Size = UDim2.new(0, 0, 0, 38)
+	leftBrand.AutomaticSize = Enum.AutomaticSize.X
+	leftBrand.BackgroundTransparency = 1
+	leftBrand.Parent = topbar
+
+	local lbList = Instance.new("UIListLayout")
+	lbList.SortOrder = Enum.SortOrder.LayoutOrder
+	lbList.FillDirection = Enum.FillDirection.Horizontal
+	lbList.VerticalAlignment = Enum.VerticalAlignment.Center
+	lbList.Padding = UDim.new(0, 12)
+	lbList.Parent = leftBrand
+
 	local logoBox = Instance.new("Frame")
-	logoBox.AnchorPoint = Vector2.new(0, 0.5)
-	logoBox.Position = UDim2.new(0, 16, 0.5, 0)
-	logoBox.Size = UDim2.fromOffset(32, 32)
+	logoBox.LayoutOrder = 1
+	logoBox.Size = UDim2.fromOffset(36, 36)
 	logoBox.BackgroundColor3 = CurrentTheme.AccentDeep
 	logoBox.BorderSizePixel = 0
 	logoBox.ClipsDescendants = true
-	logoBox.Parent = topbar
+	logoBox.Parent = leftBrand
 	addCorner(logoBox, DEFAULT_RADIUS)
 
 	if isImageAsset(logoAsset) then
@@ -2209,28 +2231,26 @@ function MoraUI:CreateWindow(opts)
 	end
 
 	local brandLbl = Instance.new("TextLabel")
-	brandLbl.AnchorPoint = Vector2.new(0, 0.5)
-	brandLbl.Position = UDim2.new(0, 58, 0.5, 0)
-	brandLbl.Size = UDim2.new(0, 0, 0, 24)
+	brandLbl.LayoutOrder = 2
+	brandLbl.Size = UDim2.new(0, 0, 0, 28)
 	brandLbl.AutomaticSize = Enum.AutomaticSize.X
 	brandLbl.BackgroundTransparency = 1
 	brandLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 	brandLbl.Text = string.upper(titleText)
-	brandLbl.TextSize = 18
+	brandLbl.TextSize = 22
 	brandLbl.TextColor3 = CurrentTheme.Text
-	brandLbl.Parent = topbar
+	brandLbl.Parent = leftBrand
 
 	local verBadge = Instance.new("Frame")
-	verBadge.AnchorPoint = Vector2.new(0, 0.5)
-	verBadge.Position = UDim2.new(0, 168, 0.5, 0)
-	verBadge.Size = UDim2.new(0, 0, 0, 22)
+	verBadge.LayoutOrder = 3
+	verBadge.Size = UDim2.new(0, 0, 0, 26)
 	verBadge.AutomaticSize = Enum.AutomaticSize.X
 	verBadge.BackgroundColor3 = CurrentTheme.AccentTint
 	verBadge.BorderSizePixel = 0
-	verBadge.Parent = topbar
+	verBadge.Parent = leftBrand
 	addCorner(verBadge, 1)
 	addStroke(verBadge, CurrentTheme.AccentMid, 1, 0.45)
-	addPadding(verBadge, 0, 8, 0, 8)
+	addPadding(verBadge, 0, 10, 0, 10)
 
 	local verLbl = Instance.new("TextLabel")
 	verLbl.Size = UDim2.new(0, 0, 1, 0)
@@ -2238,15 +2258,15 @@ function MoraUI:CreateWindow(opts)
 	verLbl.BackgroundTransparency = 1
 	verLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 	verLbl.Text = badgeText
-	verLbl.TextSize = 11
+	verLbl.TextSize = 14
 	verLbl.TextColor3 = CurrentTheme.Accent
 	verLbl.Parent = verBadge
 
 	-- Right Controls: ONLINE/STANDBY Box + Minimize + Close
 	local rightCtrl = Instance.new("Frame")
 	rightCtrl.AnchorPoint = Vector2.new(1, 0.5)
-	rightCtrl.Position = UDim2.new(1, -14, 0.5, 0)
-	rightCtrl.Size = UDim2.fromOffset(180, 28)
+	rightCtrl.Position = UDim2.new(1, -16, 0.5, 0)
+	rightCtrl.Size = UDim2.fromOffset(230, 34)
 	rightCtrl.BackgroundTransparency = 1
 	rightCtrl.Parent = topbar
 
@@ -2255,46 +2275,49 @@ function MoraUI:CreateWindow(opts)
 	rcList.FillDirection = Enum.FillDirection.Horizontal
 	rcList.HorizontalAlignment = Enum.HorizontalAlignment.Right
 	rcList.VerticalAlignment = Enum.VerticalAlignment.Center
-	rcList.Padding = UDim.new(0, 7)
+	rcList.Padding = UDim.new(0, 8)
 	rcList.Parent = rightCtrl
 
 	local onlineBox = Instance.new("Frame")
 	onlineBox.LayoutOrder = 1
-	onlineBox.Size = UDim2.new(0, 0, 0, 26)
+	onlineBox.Size = UDim2.new(0, 0, 0, 32)
 	onlineBox.AutomaticSize = Enum.AutomaticSize.X
 	onlineBox.BackgroundColor3 = CurrentTheme.AccentTint
 	onlineBox.BorderSizePixel = 0
 	onlineBox.Parent = rightCtrl
 	addCorner(onlineBox, DEFAULT_RADIUS)
 	local onlineStroke = addStroke(onlineBox, CurrentTheme.Accent, 1, 0.4)
-	addPadding(onlineBox, 0, 10, 0, 10)
+	addPadding(onlineBox, 0, 12, 0, 12)
 
 	local olLayout = Instance.new("UIListLayout")
+	olLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	olLayout.FillDirection = Enum.FillDirection.Horizontal
 	olLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-	olLayout.Padding = UDim.new(0, 6)
+	olLayout.Padding = UDim.new(0, 7)
 	olLayout.Parent = onlineBox
 
 	local onlineDot = Instance.new("Frame")
-	onlineDot.Size = UDim2.fromOffset(6, 6)
+	onlineDot.LayoutOrder = 1
+	onlineDot.Size = UDim2.fromOffset(7, 7)
 	onlineDot.BackgroundColor3 = CurrentTheme.Accent
 	onlineDot.BorderSizePixel = 0
 	onlineDot.Parent = onlineBox
 
 	local onlineLbl = Instance.new("TextLabel")
+	onlineLbl.LayoutOrder = 2
 	onlineLbl.Size = UDim2.new(0, 0, 1, 0)
 	onlineLbl.AutomaticSize = Enum.AutomaticSize.X
 	onlineLbl.BackgroundTransparency = 1
 	onlineLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 	onlineLbl.Text = "STANDBY"
-	onlineLbl.TextSize = 12
+	onlineLbl.TextSize = 14
 	onlineLbl.TextColor3 = CurrentTheme.Accent
 	onlineLbl.Parent = onlineBox
 
 	local function makeTopBtn(order, iconName, hoverColor)
 		local b = Instance.new("TextButton")
 		b.LayoutOrder = order
-		b.Size = UDim2.fromOffset(26, 26)
+		b.Size = UDim2.fromOffset(32, 32)
 		b.BackgroundColor3 = Color3.fromHex("#131926")
 		b.BorderSizePixel = 0
 		b.Text = ""
@@ -2303,7 +2326,7 @@ function MoraUI:CreateWindow(opts)
 		addCorner(b, DEFAULT_RADIUS)
 		local bs = addStroke(b, CurrentTheme.Border, 1, 0.25)
 
-		local ic = makeIcon(b, iconName, 13, CurrentTheme.TextSecondary, iconName)
+		local ic = makeIcon(b, iconName, 16, CurrentTheme.TextSecondary, iconName)
 		ic.AnchorPoint = Vector2.new(0.5, 0.5)
 		ic.Position = UDim2.fromScale(0.5, 0.5)
 
@@ -2350,7 +2373,7 @@ function MoraUI:CreateWindow(opts)
 
 	-- Gliding Active Bar on Sidebar
 	local glideBar = Instance.new("Frame")
-	glideBar.Size = UDim2.fromOffset(3, 48)
+	glideBar.Size = UDim2.fromOffset(3, 58)
 	glideBar.Position = UDim2.fromOffset(12, 12)
 	glideBar.BackgroundColor3 = CurrentTheme.Accent
 	glideBar.BorderSizePixel = 0
@@ -2359,21 +2382,21 @@ function MoraUI:CreateWindow(opts)
 	glideBar.Parent = sidebar
 
 	local navHolder = Instance.new("Frame")
-	navHolder.Position = UDim2.fromOffset(12, 12)
-	navHolder.Size = UDim2.new(1, -24, 1, -110)
+	navHolder.Position = UDim2.fromOffset(12, 14)
+	navHolder.Size = UDim2.new(1, -24, 1, -124)
 	navHolder.BackgroundTransparency = 1
 	navHolder.Parent = sidebar
 
 	local navLayout = Instance.new("UIListLayout")
 	navLayout.SortOrder = Enum.SortOrder.LayoutOrder
-	navLayout.Padding = UDim.new(0, 6)
+	navLayout.Padding = UDim.new(0, 8)
 	navLayout.Parent = navHolder
 
 	-- VIP License Status Box pinned at bottom of sidebar
 	local licBox = Instance.new("Frame")
 	licBox.AnchorPoint = Vector2.new(0, 1)
-	licBox.Position = UDim2.new(0, 12, 1, -12)
-	licBox.Size = UDim2.new(1, -24, 0, 82)
+	licBox.Position = UDim2.new(0, 12, 1, -14)
+	licBox.Size = UDim2.new(1, -24, 0, 96)
 	licBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	licBox.BorderSizePixel = 0
 	licBox.ClipsDescendants = true
@@ -2392,34 +2415,34 @@ function MoraUI:CreateWindow(opts)
 	licInner.Size = UDim2.fromScale(1, 1)
 	licInner.BackgroundTransparency = 1
 	licInner.Parent = licBox
-	addPadding(licInner, 10, 11, 10, 11)
+	addPadding(licInner, 12, 13, 12, 13)
 
-	local licIcon = makeIcon(licInner, "key", 12, CurrentTheme.Accent, "key")
+	local licIcon = makeIcon(licInner, "key", 15, CurrentTheme.Accent, "key")
 	licIcon.Position = UDim2.fromOffset(0, 2)
 
 	local licHeader = Instance.new("TextLabel")
-	licHeader.Position = UDim2.fromOffset(18, 0)
-	licHeader.Size = UDim2.new(1, -34, 0, 18)
+	licHeader.Position = UDim2.fromOffset(22, 0)
+	licHeader.Size = UDim2.new(1, -42, 0, 20)
 	licHeader.BackgroundTransparency = 1
 	licHeader.FontFace = makeFont(Enum.FontWeight.Bold)
 	licHeader.Text = "VIP LICENSE"
-	licHeader.TextSize = 12
+	licHeader.TextSize = 14
 	licHeader.TextColor3 = CurrentTheme.Text
 	licHeader.TextXAlignment = Enum.TextXAlignment.Left
 	licHeader.TextTruncate = Enum.TextTruncate.AtEnd
 	licHeader.Parent = licInner
 
-	local licShield = makeIcon(licInner, "shield", 14, CurrentTheme.Emerald, "shield")
+	local licShield = makeIcon(licInner, "shield", 16, CurrentTheme.Emerald, "shield")
 	licShield.AnchorPoint = Vector2.new(1, 0)
 	licShield.Position = UDim2.new(1, 0, 0, 1)
 
 	local licVal = Instance.new("TextLabel")
-	licVal.Position = UDim2.fromOffset(0, 23)
-	licVal.Size = UDim2.new(1, 0, 0, 22)
+	licVal.Position = UDim2.fromOffset(0, 28)
+	licVal.Size = UDim2.new(1, 0, 0, 26)
 	licVal.BackgroundTransparency = 1
 	licVal.FontFace = makeFont(Enum.FontWeight.Bold)
 	licVal.Text = "โหมด Dev"
-	licVal.TextSize = 15
+	licVal.TextSize = 18
 	licVal.TextColor3 = CurrentTheme.TextSecondary
 	licVal.TextXAlignment = Enum.TextXAlignment.Left
 	licVal.TextTruncate = Enum.TextTruncate.AtEnd
@@ -2468,19 +2491,19 @@ function MoraUI:CreateWindow(opts)
 
 	local footDot = Instance.new("Frame")
 	footDot.AnchorPoint = Vector2.new(0, 0.5)
-	footDot.Position = UDim2.new(0, 16, 0.5, 0)
-	footDot.Size = UDim2.fromOffset(6, 6)
+	footDot.Position = UDim2.new(0, 18, 0.5, 0)
+	footDot.Size = UDim2.fromOffset(7, 7)
 	footDot.BackgroundColor3 = CurrentTheme.Accent
 	footDot.BorderSizePixel = 0
 	footDot.Parent = footer
 
 	local footLbl = Instance.new("TextLabel")
-	footLbl.Position = UDim2.fromOffset(30, 0)
-	footLbl.Size = UDim2.new(1, -200, 1, 0)
+	footLbl.Position = UDim2.fromOffset(34, 0)
+	footLbl.Size = UDim2.new(1, -260, 1, 0)
 	footLbl.BackgroundTransparency = 1
 	footLbl.FontFace = makeFont(Enum.FontWeight.Medium)
 	footLbl.Text = "พร้อมใช้งาน · Mora Hub v3.0"
-	footLbl.TextSize = 13
+	footLbl.TextSize = 16
 	footLbl.TextColor3 = CurrentTheme.TextSecondary
 	footLbl.TextXAlignment = Enum.TextXAlignment.Left
 	footLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -2488,12 +2511,12 @@ function MoraUI:CreateWindow(opts)
 
 	local hintLbl = Instance.new("TextLabel")
 	hintLbl.AnchorPoint = Vector2.new(1, 0.5)
-	hintLbl.Position = UDim2.new(1, -26, 0.5, 0)
-	hintLbl.Size = UDim2.fromOffset(180, 20)
+	hintLbl.Position = UDim2.new(1, -24, 0.5, 0)
+	hintLbl.Size = UDim2.fromOffset(220, 24)
 	hintLbl.BackgroundTransparency = 1
 	hintLbl.FontFace = makeFont(Enum.FontWeight.SemiBold)
 	hintLbl.Text = tostring(toggleKey.Name) .. " พับหน้าต่าง"
-	hintLbl.TextSize = 12
+	hintLbl.TextSize = 15
 	hintLbl.TextColor3 = CurrentTheme.TextMuted
 	hintLbl.TextXAlignment = Enum.TextXAlignment.Right
 	hintLbl.Parent = footer
@@ -2538,7 +2561,7 @@ function MoraUI:CreateWindow(opts)
 	local miniHud = Instance.new("TextButton")
 	miniHud.Name = "FloatingMiniHUD"
 	miniHud.Position = UDim2.fromOffset(20, 84)
-	miniHud.Size = UDim2.new(0, 0, 0, 44)
+	miniHud.Size = UDim2.new(0, 0, 0, 50)
 	miniHud.AutomaticSize = Enum.AutomaticSize.X
 	miniHud.BackgroundColor3 = Color3.fromHex("#0E1420")
 	miniHud.BorderSizePixel = 0
@@ -2571,7 +2594,7 @@ function MoraUI:CreateWindow(opts)
 
 	local mhLogo = Instance.new("ImageLabel")
 	mhLogo.LayoutOrder = 1
-	mhLogo.Size = UDim2.fromOffset(26, 26)
+	mhLogo.Size = UDim2.fromOffset(30, 30)
 	mhLogo.BackgroundColor3 = CurrentTheme.AccentDeep
 	mhLogo.BackgroundTransparency = if isImageAsset(logoAsset) then 1 else 0
 	mhLogo.Image = if isImageAsset(logoAsset) then logoAsset else ""
@@ -2586,13 +2609,13 @@ function MoraUI:CreateWindow(opts)
 	mhTitle.BackgroundTransparency = 1
 	mhTitle.FontFace = makeFont(Enum.FontWeight.Bold)
 	mhTitle.Text = "MORA HUB"
-	mhTitle.TextSize = 14
+	mhTitle.TextSize = 17
 	mhTitle.TextColor3 = CurrentTheme.Text
 	mhTitle.Parent = miniHud
 
 	local mhDot = Instance.new("Frame")
 	mhDot.LayoutOrder = 3
-	mhDot.Size = UDim2.fromOffset(6, 6)
+	mhDot.Size = UDim2.fromOffset(7, 7)
 	mhDot.BackgroundColor3 = CurrentTheme.Accent
 	mhDot.BorderSizePixel = 0
 	mhDot.Parent = miniHud
@@ -2604,7 +2627,7 @@ function MoraUI:CreateWindow(opts)
 	mhSub.BackgroundTransparency = 1
 	mhSub.FontFace = makeFont(Enum.FontWeight.Medium)
 	mhSub.Text = "คลิกเพื่อเปิด"
-	mhSub.TextSize = 13
+	mhSub.TextSize = 16
 	mhSub.TextColor3 = CurrentTheme.TextSecondary
 	mhSub.Parent = miniHud
 
@@ -2722,7 +2745,7 @@ function MoraUI:CreateWindow(opts)
 		local btn = Instance.new("TextButton")
 		btn.Name = "TabBtn_" .. tostring(tOpts.Title or tabOrder)
 		btn.LayoutOrder = tabOrder
-		btn.Size = UDim2.new(1, 0, 0, 48)
+		btn.Size = UDim2.new(1, 0, 0, 58)
 		btn.BackgroundColor3 = CurrentTheme.AccentTint
 		btn.BackgroundTransparency = 1
 		btn.BorderSizePixel = 0
@@ -2735,24 +2758,24 @@ function MoraUI:CreateWindow(opts)
 		local icBox = Instance.new("Frame")
 		icBox.AnchorPoint = Vector2.new(0, 0.5)
 		icBox.Position = UDim2.new(0, 12, 0.5, 0)
-		icBox.Size = UDim2.fromOffset(30, 30)
+		icBox.Size = UDim2.fromOffset(36, 36)
 		icBox.BackgroundColor3 = Color3.fromHex("#131A26")
 		icBox.BorderSizePixel = 0
 		icBox.Parent = btn
 		addCorner(icBox, 1)
 		local icStroke = addStroke(icBox, CurrentTheme.Border, 1, 0.4)
 
-		local icImg = makeIcon(icBox, tOpts.Icon, 15, CurrentTheme.TextMuted, "layout-dashboard")
+		local icImg = makeIcon(icBox, tOpts.Icon, 18, CurrentTheme.TextMuted, "layout-dashboard")
 		icImg.AnchorPoint = Vector2.new(0.5, 0.5)
 		icImg.Position = UDim2.fromScale(0.5, 0.5)
 
 		local tLbl = Instance.new("TextLabel")
-		tLbl.Position = UDim2.fromOffset(50, if tOpts.Code then 6 else 14)
-		tLbl.Size = UDim2.new(1, -78, 0, 21)
+		tLbl.Position = UDim2.fromOffset(58, if tOpts.Code then 7 else 16)
+		tLbl.Size = UDim2.new(1, -66, 0, 26)
 		tLbl.BackgroundTransparency = 1
-		tLbl.FontFace = makeFont(Enum.FontWeight.SemiBold)
+		tLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 		tLbl.Text = tostring(tOpts.Title or "Tab")
-		tLbl.TextSize = 16
+		tLbl.TextSize = 20
 		tLbl.TextColor3 = CurrentTheme.TextSecondary
 		tLbl.TextXAlignment = Enum.TextXAlignment.Left
 		tLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -2760,12 +2783,12 @@ function MoraUI:CreateWindow(opts)
 
 		if tOpts.Code then
 			local cLbl = Instance.new("TextLabel")
-			cLbl.Position = UDim2.fromOffset(50, 28)
-			cLbl.Size = UDim2.new(1, -78, 0, 14)
+			cLbl.Position = UDim2.fromOffset(58, 34)
+			cLbl.Size = UDim2.new(1, -66, 0, 16)
 			cLbl.BackgroundTransparency = 1
 			cLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 			cLbl.Text = string.upper(tostring(tOpts.Code))
-			cLbl.TextSize = 11
+			cLbl.TextSize = 13
 			cLbl.TextColor3 = CurrentTheme.TextMuted
 			cLbl.TextXAlignment = Enum.TextXAlignment.Left
 			cLbl.Parent = btn
@@ -2774,7 +2797,7 @@ function MoraUI:CreateWindow(opts)
 		local badgeBox = Instance.new("Frame")
 		badgeBox.AnchorPoint = Vector2.new(1, 0.5)
 		badgeBox.Position = UDim2.new(1, -8, 0.5, 0)
-		badgeBox.Size = UDim2.new(0, 0, 0, 18)
+		badgeBox.Size = UDim2.new(0, 0, 0, 22)
 		badgeBox.AutomaticSize = Enum.AutomaticSize.X
 		badgeBox.BackgroundColor3 = Color3.fromHex("#0D2B22")
 		badgeBox.BorderSizePixel = 0
@@ -2782,7 +2805,7 @@ function MoraUI:CreateWindow(opts)
 		badgeBox.Parent = btn
 		addCorner(badgeBox, 1)
 		addStroke(badgeBox, CurrentTheme.Emerald, 1, 0.45)
-		addPadding(badgeBox, 0, 6, 0, 6)
+		addPadding(badgeBox, 0, 7, 0, 7)
 
 		local badgeLbl = Instance.new("TextLabel")
 		badgeLbl.Size = UDim2.new(0, 0, 1, 0)
@@ -2790,7 +2813,7 @@ function MoraUI:CreateWindow(opts)
 		badgeLbl.BackgroundTransparency = 1
 		badgeLbl.FontFace = makeFont(Enum.FontWeight.Bold)
 		badgeLbl.Text = tostring(tOpts.Badge or "")
-		badgeLbl.TextSize = 11
+		badgeLbl.TextSize = 13
 		badgeLbl.TextColor3 = CurrentTheme.Emerald
 		badgeLbl.Parent = badgeBox
 
@@ -2805,11 +2828,11 @@ function MoraUI:CreateWindow(opts)
 		page.AutomaticCanvasSize = Enum.AutomaticSize.Y
 		page.Visible = false
 		page.Parent = contentArea
-		addPadding(page, 18, 20, 22, 20)
+		addPadding(page, 14, 18, 16, 18)
 
 		local pList = Instance.new("UIListLayout")
 		pList.SortOrder = Enum.SortOrder.LayoutOrder
-		pList.Padding = UDim.new(0, 13)
+		pList.Padding = UDim.new(0, 12)
 		pList.Parent = page
 
 		local tabObj = {
