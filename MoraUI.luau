@@ -15,7 +15,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local MoraUI = {}
 MoraUI.__index = MoraUI
-MoraUI.Version = "3.0.0"
+MoraUI.Version = "3.0.2"
 
 -- =====================================================================
 -- DESIGN TOKENS (MORA COBALT · SHARP 2PX PRO BOX)
@@ -491,11 +491,17 @@ local function attachContainer(obj, parentFrame, windowRef)
 
 		local line = Instance.new("Frame")
 		line.LayoutOrder = 4
-		line.Size = UDim2.new(1, -220, 0, 1)
+		line.Size = UDim2.new(1, -240, 0, 1)
 		line.BackgroundColor3 = CurrentTheme.Border
-		line.BackgroundTransparency = 0.3
+		line.BackgroundTransparency = 0.25
 		line.BorderSizePixel = 0
 		line.Parent = row
+		local lg = Instance.new("UIGradient")
+		lg.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		lg.Parent = line
 
 		return row
 	end
@@ -2107,30 +2113,7 @@ function MoraUI:CreateWindow(opts)
 	winScale.Scale = 0.93
 	winScale.Parent = shell
 
-	-- Layered Soft Elevation Shadows
-	local sh1 = Instance.new("Frame")
-	sh1.AnchorPoint = Vector2.new(0.5, 0.5)
-	sh1.Position = UDim2.new(0.5, 0, 0.5, 6)
-	sh1.Size = UDim2.new(1, 20, 1, 20)
-	sh1.BackgroundColor3 = Color3.fromHex("#020408")
-	sh1.BackgroundTransparency = 0.42
-	sh1.BorderSizePixel = 0
-	sh1.ZIndex = 0
-	sh1.Parent = shell
-	addCorner(sh1, 8)
-
-	local sh2 = Instance.new("Frame")
-	sh2.AnchorPoint = Vector2.new(0.5, 0.5)
-	sh2.Position = UDim2.new(0.5, 0, 0.5, 12)
-	sh2.Size = UDim2.new(1, 42, 1, 42)
-	sh2.BackgroundColor3 = Color3.fromHex("#010205")
-	sh2.BackgroundTransparency = 0.68
-	sh2.BorderSizePixel = 0
-	sh2.ZIndex = 0
-	sh2.Parent = shell
-	addCorner(sh2, 14)
-
-	-- Main Sharp 3px Outer Box
+	-- Main Sharp 2px Outer Box (Clean crisp border, zero blocky outer shadow boxes)
 	local mainFrame = Instance.new("Frame")
 	mainFrame.Name = "MainWindow"
 	mainFrame.Size = UDim2.fromScale(1, 1)
@@ -2140,9 +2123,9 @@ function MoraUI:CreateWindow(opts)
 	mainFrame.ClipsDescendants = true
 	mainFrame.ZIndex = 1
 	mainFrame.Parent = shell
-	addCorner(mainFrame, 3)
+	addCorner(mainFrame, DEFAULT_RADIUS)
 	addGradient(mainFrame, CurrentTheme.WindowBg, CurrentTheme.WindowBgEnd, 150)
-	addStroke(mainFrame, CurrentTheme.BorderStrong, 1.2, 0.25)
+	addStroke(mainFrame, CurrentTheme.BorderStrong, 1.2, 0.2)
 
 	-- Top 2px Luminous Specular Bar + 4 Tactical Corner Brackets
 	local topAccent = Instance.new("Frame")
