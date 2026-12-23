@@ -15,7 +15,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local MoraUI = {}
 MoraUI.__index = MoraUI
-MoraUI.Version = "3.1.0"
+MoraUI.Version = "3.1.1"
 
 -- =====================================================================
 -- DESIGN TOKENS (MORA COBALT · SHARP 2PX PRO BOX)
@@ -2611,7 +2611,8 @@ function MoraUI:CreateWindow(opts)
 	-- =================================================================
 	local miniHud = Instance.new("TextButton")
 	miniHud.Name = "FloatingMiniHUD"
-	miniHud.Position = UDim2.fromOffset(24, 84)
+	miniHud.AnchorPoint = Vector2.new(0.5, 0)
+	miniHud.Position = UDim2.new(0.5, 0, 0, 18)
 	miniHud.Size = UDim2.new(0, 0, 0, 52)
 	miniHud.AutomaticSize = Enum.AutomaticSize.X
 	miniHud.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
@@ -2630,7 +2631,7 @@ function MoraUI:CreateWindow(opts)
 	mhTop.Size = UDim2.new(1, 0, 0, 2)
 	mhTop.BackgroundColor3 = CurrentTheme.Accent
 	mhTop.BorderSizePixel = 0
-	mhTop.ZIndex = 32
+	mhTop.ZIndex = 35
 	mhTop.Parent = miniHud
 
 	local mhScale = Instance.new("UIScale")
@@ -2642,7 +2643,7 @@ function MoraUI:CreateWindow(opts)
 	mhInner.AutomaticSize = Enum.AutomaticSize.X
 	mhInner.BackgroundTransparency = 1
 	mhInner.Parent = miniHud
-	addPadding(mhInner, 8, 16, 8, 12)
+	addPadding(mhInner, 8, 18, 8, 12)
 
 	local mhList = Instance.new("UIListLayout")
 	mhList.SortOrder = Enum.SortOrder.LayoutOrder
@@ -2669,9 +2670,16 @@ function MoraUI:CreateWindow(opts)
 	mhTextCol.BackgroundTransparency = 1
 	mhTextCol.Parent = mhInner
 
+	local mhColList = Instance.new("UIListLayout")
+	mhColList.SortOrder = Enum.SortOrder.LayoutOrder
+	mhColList.FillDirection = Enum.FillDirection.Vertical
+	mhColList.VerticalAlignment = Enum.VerticalAlignment.Center
+	mhColList.Padding = UDim.new(0, 1)
+	mhColList.Parent = mhTextCol
+
 	local mhTopRow = Instance.new("Frame")
-	mhTopRow.Position = UDim2.fromOffset(0, 0)
-	mhTopRow.Size = UDim2.new(0, 0, 0, 18)
+	mhTopRow.LayoutOrder = 1
+	mhTopRow.Size = UDim2.new(0, 0, 0, 17)
 	mhTopRow.AutomaticSize = Enum.AutomaticSize.X
 	mhTopRow.BackgroundTransparency = 1
 	mhTopRow.Parent = mhTextCol
@@ -2703,8 +2711,8 @@ function MoraUI:CreateWindow(opts)
 	mhDot.Parent = mhTopRow
 
 	local mhSub = Instance.new("TextLabel")
-	mhSub.Position = UDim2.fromOffset(0, 18)
-	mhSub.Size = UDim2.new(0, 0, 0, 18)
+	mhSub.LayoutOrder = 2
+	mhSub.Size = UDim2.new(0, 0, 0, 17)
 	mhSub.AutomaticSize = Enum.AutomaticSize.X
 	mhSub.BackgroundTransparency = 1
 	mhSub.FontFace = makeFont(Enum.FontWeight.Medium)
