@@ -452,6 +452,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		row.Parent = parentFrame
 
 		local hl = Instance.new("UIListLayout")
+		hl.SortOrder = Enum.SortOrder.LayoutOrder
 		hl.FillDirection = Enum.FillDirection.Horizontal
 		hl.VerticalAlignment = Enum.VerticalAlignment.Center
 		hl.Padding = UDim.new(0, 8)
@@ -659,6 +660,7 @@ local function attachContainer(obj, parentFrame, windowRef)
 		pwrInner.Parent = pwrBtn
 
 		local pwrList = Instance.new("UIListLayout")
+		pwrList.SortOrder = Enum.SortOrder.LayoutOrder
 		pwrList.FillDirection = Enum.FillDirection.Horizontal
 		pwrList.HorizontalAlignment = Enum.HorizontalAlignment.Center
 		pwrList.VerticalAlignment = Enum.VerticalAlignment.Center
@@ -2266,6 +2268,7 @@ function MoraUI:CreateWindow(opts)
 	rightCtrl.Parent = topbar
 
 	local rcList = Instance.new("UIListLayout")
+	rcList.SortOrder = Enum.SortOrder.LayoutOrder
 	rcList.FillDirection = Enum.FillDirection.Horizontal
 	rcList.HorizontalAlignment = Enum.HorizontalAlignment.Right
 	rcList.VerticalAlignment = Enum.VerticalAlignment.Center
@@ -2577,6 +2580,7 @@ function MoraUI:CreateWindow(opts)
 	mhScale.Parent = miniHud
 
 	local mhList = Instance.new("UIListLayout")
+	mhList.SortOrder = Enum.SortOrder.LayoutOrder
 	mhList.FillDirection = Enum.FillDirection.Horizontal
 	mhList.VerticalAlignment = Enum.VerticalAlignment.Center
 	mhList.Padding = UDim.new(0, 9)
